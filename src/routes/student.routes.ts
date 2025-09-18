@@ -1,87 +1,11 @@
 import { Router } from 'express'
-import {
-  loginEmail,
-  validateAccessCode,
-  myLessons,
-  markLessonDone,
-  editProfile
-} from '~/controllers/student.controller'
+import { markLessonDone, editProfile, getMyLessons } from '~/controllers/student.controller'
 
 const router = Router()
 
 /**
  * @swagger
- * /api/student/loginEmail:
- *   post:
- *     summary: Request a 6-digit code sent to email
- *     tags: [Student]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               email:
- *                 type: string
- *             required: [email]
- *     responses:
- *       200:
- *         description: Access code generated and sent to email
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                 accessCode:
- *                   type: string
- *       400:
- *         description: Validation error
- *       500:
- *         description: Server error
- */
-router.post('/loginEmail', loginEmail)
-
-/**
- * @swagger
- * /api/student/validateAccessCode:
- *   post:
- *     summary: Validate access code sent to email
- *     tags: [Student]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               email:
- *                 type: string
- *               accessCode:
- *                 type: string
- *             required: [email, accessCode]
- *     responses:
- *       200:
- *         description: Access code validated
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *       400:
- *         description: Invalid code or missing params
- *       500:
- *         description: Server error
- */
-router.post('/validateAccessCode', validateAccessCode)
-
-/**
- * @swagger
- * /api/student/myLessons:
+ * /api/student/lessons:
  *   get:
  *     summary: Get all lessons for a student
  *     tags: [Student]
@@ -110,11 +34,11 @@ router.post('/validateAccessCode', validateAccessCode)
  *       500:
  *         description: Server error
  */
-router.get('/myLessons', myLessons)
+router.get('/lessons', getMyLessons)
 
 /**
  * @swagger
- * /api/student/markLessonDone:
+ * /api/student/lesson/mark-done:
  *   post:
  *     summary: Mark a lesson as done
  *     tags: [Student]
@@ -145,11 +69,11 @@ router.get('/myLessons', myLessons)
  *       500:
  *         description: Server error
  */
-router.post('/markLessonDone', markLessonDone)
+router.post('/lesson/mark-done', markLessonDone)
 
 /**
  * @swagger
- * /api/student/editProfile:
+ * /api/student/profile:
  *   put:
  *     summary: Edit student profile
  *     tags: [Student]
@@ -182,6 +106,6 @@ router.post('/markLessonDone', markLessonDone)
  *       500:
  *         description: Server error
  */
-router.put('/editProfile', editProfile)
+router.put('/profile', editProfile)
 
 export default router

@@ -8,18 +8,26 @@ import {
   getDoc,
   updateDoc,
   deleteDoc,
-  serverTimestamp,
-  query,
-  where
+  serverTimestamp
 } from 'firebase/firestore'
 
-export async function addStudent(data: { name: string; phone: string; email?: string }) {
+export async function addStudent(data: {
+  name: string
+  phone: string
+  email: string
+  address?: string
+  role?: string
+  status?: 'ACTIVE' | 'INACTIVE' | 'PENDING'
+}) {
   // Use phone as document id for quick lookups
   const studentRef = doc(db, 'students', data.phone)
   const payload = {
     name: data.name,
     phone: data.phone,
     email: data.email || null,
+    address: data.address || null,
+    role: data.role || 'STUDENT',
+    status: data.status || 'PENDING',
     createdAt: Date.now()
   }
   await setDoc(studentRef, payload)
@@ -37,7 +45,7 @@ export async function assignLesson(studentPhone: string, lesson: { title: string
   return { id: docRef.id }
 }
 
-export async function listStudents() {
+export async function getStudents() {
   const col = collection(db, 'students')
   const snap = await getDocs(col)
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }))

@@ -2,11 +2,11 @@ import { Request, Response } from 'express'
 import * as instructorService from '~/service/instructor.service'
 
 export async function addStudent(req: Request, res: Response) {
-  const { name, phone, email } = req.body
+  const { name, phone, email, address, role, status } = req.body
   if (!name || !phone) return res.status(400).json({ success: false, message: 'name and phone are required' })
 
   try {
-    const result = await instructorService.addStudent({ name, phone, email })
+    const result = await instructorService.addStudent({ name, phone, email, address, role, status })
     return res.status(201).json({ success: true, message: 'Student added', data: result })
   } catch (error: any) {
     console.error('addStudent error', error)
@@ -28,13 +28,13 @@ export async function assignLesson(req: Request, res: Response) {
   }
 }
 
-export async function listStudents(req: Request, res: Response) {
+export async function getStudents(req: Request, res: Response) {
   try {
-    const students = await instructorService.listStudents()
+    const students = await instructorService.getStudents()
     return res.json({ success: true, data: students })
   } catch (error: any) {
-    console.error('listStudents error', error)
-    return res.status(500).json({ success: false, message: 'Failed to list students' })
+    console.error('getStudents error', error)
+    return res.status(500).json({ success: false, message: 'Failed to get students' })
   }
 }
 

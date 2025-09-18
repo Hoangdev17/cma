@@ -2,17 +2,17 @@ import { Router } from 'express'
 import {
   addStudent,
   assignLesson,
-  listStudents,
   getStudent,
   editStudent,
-  deleteStudent
+  deleteStudent,
+  getStudents
 } from '~/controllers/instructor.controller'
 
 const router = Router()
 
 /**
  * @swagger
- * /api/instructor/addStudent:
+ * /api/instructor/student:
  *   post:
  *     summary: Add a new student
  *     tags: [Instructor]
@@ -34,11 +34,11 @@ const router = Router()
  *       201:
  *         description: Student added
  */
-router.post('/addStudent', addStudent)
+router.post('/student', addStudent)
 
 /**
  * @swagger
- * /api/instructor/assignLesson:
+ * /api/instructor/lesson:
  *   post:
  *     summary: Assign a lesson to a student
  *     tags: [Instructor]
@@ -60,7 +60,7 @@ router.post('/addStudent', addStudent)
  *       201:
  *         description: Lesson assigned
  */
-router.post('/assignLesson', assignLesson)
+router.post('/lesson', assignLesson)
 
 /**
  * @swagger
@@ -72,7 +72,7 @@ router.post('/assignLesson', assignLesson)
  *       200:
  *         description: List of students
  */
-router.get('/students', listStudents)
+router.get('/students', getStudents)
 
 /**
  * @swagger
@@ -94,7 +94,7 @@ router.get('/student/:phone', getStudent)
 
 /**
  * @swagger
- * /api/instructor/editStudent/{phone}:
+ * /api/instructor/student/{phone}:
  *   put:
  *     summary: Edit a student's data
  *     tags: [Instructor]
@@ -119,7 +119,7 @@ router.get('/student/:phone', getStudent)
  *       200:
  *         description: Student updated
  */
-router.put('/editStudent/:phone', editStudent)
+router.put('/student/:phone', editStudent)
 
 /**
  * @swagger
