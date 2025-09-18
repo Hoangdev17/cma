@@ -1,6 +1,6 @@
 import { Params } from '~/type'
 import { Request, Response } from 'express'
-import { sendSMS } from '~/config/sendSMS.config'
+import { sendSMSWithTwilio } from '~/config/sendSMS.config'
 import { db } from '~/config/firebase.config'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
 
@@ -24,7 +24,7 @@ export async function createAccessCode(req: Request<Params>, res: Response) {
       used: false
     })
     try {
-      await sendSMS(phoneNumber, `Your access code is: ${accessCode}`)
+      await sendSMSWithTwilio(phoneNumber, `Your access code is: ${accessCode}`)
       return res.json({
         success: true,
         message: 'Access code created and SMS sent',
